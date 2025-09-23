@@ -321,6 +321,7 @@ const DB = {
   subject: "تخدير نظري",
   number: 1,
   title: "Introduction to Anesthesiology",
+     titleExam: "lec1",
   teacher: "Dr. Waad A. Hayder ",
   dept: "anesthesia",
   stage: "Stage 3.1",
@@ -331,6 +332,7 @@ const DB = {
   subject: "تخدير نظري",
   number: 2,
   title: "Drugs used in premedication ",
+  titleExam: "lec2",
   teacher: "Dr. Waad A. Hayder ",
   dept: "anesthesia",
   stage: "Stage 3.1",
@@ -341,6 +343,7 @@ const DB = {
   subject: "تخدير نظري",
   number: 3,
   title: "Inhalational anesthetic agents",
+  titleExam: "lec3",
   teacher: "Dr. Waad A. Hayder ",
   dept: "anesthesia",
   stage: "Stage 3.1",
@@ -462,6 +465,7 @@ const DB = {
     subject: "عناية نظري",
     number: 1,
     title: "Intensive care unit (ICU)",
+  titleExam: "lec1",
     teacher: "د. محمد",
     dept: "anesthesia",
     stage: "Stage 3.1",
@@ -472,6 +476,7 @@ const DB = {
     subject: "عناية نظري",
     number: 2,
     title: "POST ANESTHESIA CARE UNIT (PACU)",
+    titleExam: "lec2",
     teacher: "د. محمد",
     dept: "anesthesia",
     stage: "Stage 3.1",
@@ -482,6 +487,7 @@ const DB = {
     subject: "عناية نظري",
     number: 3,
     title: "Standard in PACU",
+    titleExam: "lec3",
     teacher: "د. محمد",
     dept: "anesthesia",
     stage: "Stage 3.1",
@@ -492,6 +498,7 @@ const DB = {
     subject: "عناية نظري",
     number: 4,
     title: "ROUTINE OBSERVATION In the PACU",
+    titleExam: "lec4",
     teacher: "د. محمد",
     dept: "anesthesia",
     stage: "Stage 3.1",
@@ -502,6 +509,7 @@ const DB = {
     subject: "عناية نظري",
     number: 5,
     title: "Cardiovascular assessment",
+    titleExam: "lec5",
     teacher: "د. محمد",
     dept: "anesthesia",
     stage: "Stage 3.1",
@@ -512,6 +520,7 @@ const DB = {
     subject: "عناية نظري",
     number: 6,
     title: "Direct arterial blood pressure",
+    titleExam: "lec6",
     teacher: "د. محمد",
     dept: "anesthesia",
     stage: "Stage 3.1",
@@ -906,7 +915,7 @@ function renderExams(){
     let list = DB.exams.slice();
     if(dept) list = list.filter(e=> e.dept === dept);
     tbody.innerHTML = list.map(e=>{
-      const notesLinks = e.notes.map(id=>{ const n=DB.notes.find(x=>x.id===id); return n? `<a href="${n.file}" download>${escapeHtml(n.title)}</a>` : '' }).join(', ');
+      const notesLinks = e.notes.map(id=>{ const n=DB.notes.find(x=>x.id===id); return n? `<a href="${n.file}" download>${escapeHtml(n.titleExam)}</a>` : '' }).join(', ');
       const coursesLinks = e.courses.map(id=>{ const c=DB.courses.find(x=>x.id===id); return c? `<a href="course-details.html?courseId=${c.id}">${escapeHtml(c.title)}</a>` : '' }).join(', ');
       return `<tr>
   <td data-label="التاريخ">${escapeHtml(e.date)}</td>
@@ -1023,4 +1032,5 @@ let notesLinks = e.notes.map(id=>{
          ? `<a href="${n.file}" download>${escapeHtml(n.title).slice(0,10)}...</a>` 
          : `<a href="${n.file}" download>${escapeHtml(n.title)}</a>`;
 }).join(', ');
+
 
