@@ -534,6 +534,18 @@ exams: [
     courses: ["الكورس الأول"],
     remarks: "قاعة 6",
     examType: " وهمي مد ثاني"
+  },
+   {
+    id: "e26",
+    date: "2025-12-25",
+    time: "13:00",
+    day: "الثلاثاء",
+    name: "امتحان عناية نظري",
+    dept: "anesthesia",
+    notes:["n204","n205","n206","n203"],
+    courses: ["الكورس الأول"],
+    remarks: "قاعة 6",
+    examType: " وهمي مد ثاني"
   }
 ]
 
@@ -1011,3 +1023,4 @@ let notesLinks = e.notes.map(id=>{
          ? `<a href="${n.file}" download>${escapeHtml(n.title).slice(0,10)}...</a>` 
          : `<a href="${n.file}" download>${escapeHtml(n.title)}</a>`;
 }).join(', ');
+
